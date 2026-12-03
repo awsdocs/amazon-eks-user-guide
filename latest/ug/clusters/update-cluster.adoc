@@ -64,8 +64,6 @@ The high-level summary of the Amazon EKS cluster upgrade process is as follows:
   * <<managing-kube-proxy,`kube-proxy` recommended version>>
 . Upgrade any clients that communicate with the cluster (for example, `kubectl`).
 
-The control plane must be upgraded first. After that, you can upgrade the nodes and the add-ons in either order. The Kubernetes https://kubernetes.io/releases/version-skew-policy/#kube-proxy[version skew policy] allows `kube-proxy` to be up to three minor versions older or newer than the `kubelet` on the same node, as long as neither is newer than the control plane. Before you update an add-on, confirm that the add-on version supports your cluster's Kubernetes version. For more information, see <<updating-an-add-on>>.
-
 [#update-existing-cluster]
 == Step 1: Prepare for upgrade
 Compare the Kubernetes version of your cluster control plane to the Kubernetes version of your nodes.
@@ -93,7 +91,7 @@ Review the https://kubernetes.io/docs/reference/using-api/deprecation-guide/[Dep
 
 === Review upgrade insights
 
-Use Amazon EKS upgrade insights to identify issues. For more information, see <<view-upgrade-insights-console>>.
+Use Amazon EKS upgrade insights to identify issues. If upgrade insights reports an add-on that isn't compatible with the Kubernetes version you're upgrading to, update that add-on before you upgrade the control plane. For more information, see <<view-upgrade-insights-console>>.
 
 === Detailed considerations
 
